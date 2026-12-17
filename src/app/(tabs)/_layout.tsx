@@ -13,6 +13,7 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontSize: 15, fontWeight: '600' },
       }}>
       <Tabs.Screen name="index" options={{ title: 'Tasks' }} />
+      <Tabs.Screen name="extract" options={{ title: 'AI Extract' }} />
     </Tabs>
   );
 }
