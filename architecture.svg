@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 960" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B1F27"/></marker>
+    <style>
+      .zone{fill:#F5F6F8;stroke:#8A93A3;stroke-width:2}
+      .box{fill:#fff;stroke:#1F6FD6;stroke-width:2}
+      .shared{fill:#E8F1FD;stroke:#1F6FD6;stroke-width:2;stroke-dasharray:7 5}
+      .h{font-size:22px;font-weight:700;fill:#1B1F27}
+      .t{font-size:17px;font-weight:700;fill:#1B1F27}
+      .s{font-size:14.5px;fill:#4A5364}
+      .l{font-size:14.5px;fill:#1B1F27}
+      .ar{stroke:#1B1F27;stroke-width:2;fill:none}
+      .d{stroke:#1F6FD6;stroke-width:2;stroke-dasharray:7 5;fill:none}
+    </style>
+  </defs>
+  <rect width="1560" height="960" fill="#fff"/>
+  <text x="40" y="50" font-size="28" font-weight="700" fill="#1B1F27">AI Task Manager: architecture</text>
+
+  <rect class="zone" x="40" y="80" width="580" height="530" rx="14"/>
+  <text class="h" x="64" y="116">Expo app (iPad, iPhone, Android)</text>
+  <text class="s" x="64" y="142">Screens</text><text class="s" x="348" y="142">State and services</text>
+
+  <rect class="box" x="64" y="156" width="220" height="110" rx="10"/>
+  <text class="t" x="80" y="188">Sign in / Sign up</text><text class="s" x="80" y="212">auth.tsx</text>
+  <rect class="box" x="348" y="156" width="248" height="110" rx="10"/>
+  <text class="t" x="364" y="188">Auth context</text><text class="s" x="364" y="212">Route guard</text><text class="s" x="364" y="234">Session saved on the device</text>
+
+  <rect class="box" x="64" y="306" width="220" height="110" rx="10"/>
+  <text class="t" x="80" y="338">Task list, Task form</text><text class="s" x="80" y="362">(tabs)/index.tsx</text><text class="s" x="80" y="384">task/[id].tsx</text>
+  <rect class="box" x="348" y="306" width="248" height="110" rx="10"/>
+  <text class="t" x="364" y="338">services/tasks.ts</text><text class="s" x="364" y="362">Create, read, update, delete</text>
+
+  <rect class="box" x="64" y="456" width="220" height="110" rx="10"/>
+  <text class="t" x="80" y="488">AI Extract</text><text class="s" x="80" y="512">(tabs)/extract.tsx</text><text class="s" x="80" y="534">Review, edit, save all</text>
+  <rect class="box" x="348" y="456" width="248" height="110" rx="10"/>
+  <text class="t" x="364" y="488">services/ai.ts</text><text class="s" x="364" y="512">Calls the function</text><text class="s" x="364" y="534">Checks the result again</text>
+
+  <path class="ar" d="M284 211H346" marker-end="url(#a)"/>
+  <path class="ar" d="M284 361H346" marker-end="url(#a)"/>
+  <path class="ar" d="M284 511H346" marker-end="url(#a)"/>
+  <path class="ar" d="M230 456V436H440V418" marker-end="url(#a)"/>
+  <text class="l" x="240" y="431">save all</text>
+
+  <rect class="zone" x="830" y="80" width="370" height="530" rx="14"/>
+  <text class="h" x="854" y="116">Supabase</text>
+  <rect class="box" x="854" y="156" width="322" height="110" rx="10"/>
+  <text class="t" x="870" y="188">Auth</text><text class="s" x="870" y="212">Email accounts, login tokens (JWT)</text>
+  <rect class="box" x="854" y="306" width="322" height="110" rx="10"/>
+  <text class="t" x="870" y="338">Postgres: tasks table</text><text class="s" x="870" y="362">Row Level Security: own rows only</text><text class="s" x="870" y="384">user_id is set by the database</text>
+  <rect class="box" x="854" y="456" width="322" height="110" rx="10"/>
+  <text class="t" x="870" y="488">Edge Function: extract-tasks</text><text class="s" x="870" y="512">Signed-in users only</text><text class="s" x="870" y="534">Holds the OpenAI key, checks output</text>
+
+  <path class="ar" d="M598 211H852" marker-start="url(#a)" marker-end="url(#a)"/><text class="l" x="640" y="201">email + password</text><text class="l" x="640" y="232">session</text>
+  <path class="ar" d="M598 361H852" marker-start="url(#a)" marker-end="url(#a)"/><text class="l" x="640" y="351">queries + JWT</text><text class="l" x="640" y="382">the user's own rows</text>
+  <path class="ar" d="M598 496H852" marker-end="url(#a)"/><text class="l" x="640" y="486">text + local date + JWT</text>
+  <path class="ar" d="M852 530H598" marker-end="url(#a)"/><text class="l" x="640" y="551">tasks, or an error code</text>
+
+  <rect class="zone" x="1370" y="436" width="160" height="150" rx="14"/>
+  <text class="h" x="1392" y="474">OpenAI</text><text class="s" x="1392" y="500">Responses API</text><text class="s" x="1392" y="522">gpt-6-luna</text>
+  <path class="ar" d="M1178 496H1368" marker-end="url(#a)"/><text class="l" x="1212" y="486">prompt + schema</text>
+  <path class="ar" d="M1368 530H1178" marker-end="url(#a)"/><text class="l" x="1212" y="551">JSON</text>
+
+  <rect class="shared" x="440" y="660" width="600" height="70" rx="10"/>
+  <text class="t" x="460" y="690">_shared/extraction.ts (Zod)</text><text class="s" x="460" y="714">One set of rules for requests and results, imported by both sides</text>
+  <path class="d" d="M472 660V568"/><path class="d" d="M1015 660V568"/>
+
+  <text class="h" x="40" y="790">AI extraction, step by step</text>
+  <text class="l" x="40" y="822">1. The user writes text. The app sends it with the device's local date and the login token.</text>
+  <text class="l" x="40" y="848">2. Supabase rejects missing or invalid tokens (401). The function checks the input (400).</text>
+  <text class="l" x="40" y="874">3. The function asks OpenAI for tasks in a strict JSON schema, with a 30-second limit.</text>
+  <text class="l" x="40" y="900">4. The function validates the answer. Anything unusable becomes a clear error code.</text>
+  <text class="l" x="40" y="926">5. The user edits or removes drafts. Only "Save all" writes to the database, in one insert.</text>
+</svg>

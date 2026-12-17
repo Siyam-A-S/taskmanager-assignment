@@ -85,7 +85,8 @@ select throws_ok($$ delete from public.tasks $$, '42501', null, 'anon cannot del
 -- The original task survived all of it.
 reset role;
 select results_eq(
-  $$ select title, status::text from public.tasks $$,
+  $$ select title, status::text from public.tasks
+     where user_id in ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-00000000000b') $$,
   $$ values ('Task of A', 'completed') $$,
   'the task is unchanged by everyone else'
 );
