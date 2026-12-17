@@ -1,0 +1,35 @@
+task.md
+my_plan.md
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+/ios
+/android
+
+# environment files: never commit real keys
+.env
+.env.*
+!.env.example
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+
+# signing keys
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
+# misc
+*.tsbuildinfo
+npm-debug.*
+.DS_Store
