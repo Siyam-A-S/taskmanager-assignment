@@ -28,7 +28,8 @@ function RootNavigator() {
   return (
     <Stack screenOptions={{ contentStyle: { backgroundColor: colors.background } }}>
       <Stack.Protected guard={session !== null}>
-        <Stack.Screen name="index" options={{ title: 'Tasks' }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Tasks' }} />
+        <Stack.Screen name="task/[id]" />
       </Stack.Protected>
       <Stack.Protected guard={session === null}>
         <Stack.Screen name="auth" options={{ headerShown: false }} />

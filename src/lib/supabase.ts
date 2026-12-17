@@ -19,6 +19,11 @@ export const supabase = createClient<Database>(url, publishableKey, {
     autoRefreshToken: true,
     detectSessionInUrl: false,
   },
+  db: {
+    timeout: 15_000,
+    // Show errors right away with a Retry button instead of retrying silently.
+    retry: false,
+  },
 });
 
 // Timers stop while a mobile app is in the background, so restart the token

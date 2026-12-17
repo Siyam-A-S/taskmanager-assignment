@@ -14,9 +14,16 @@ const AUTH_MESSAGES: Record<string, string> = {
   over_email_send_rate_limit: 'Too many attempts. Wait a minute and try again.',
 };
 
+/** The request never got an answer: offline, unreachable or timed out. */
+export class NetworkError extends Error {}
+
+/** The row does not exist, or belongs to someone else. */
+export class NotFoundError extends Error {}
+
 /** Turns any thrown value into text that is safe and useful to show a user. */
 export function toUserMessage(error: unknown): string {
-  if (isAuthRetryableFetchError(error)) return NETWORK_MESSAGE;
+  if (error instanceof NetworkError || isAuthRetryableFetchError(error)) return NETWORK_MESSAGE;
+  if (error instanceof NotFoundError) return 'This task no longer exists.';
   if (isAuthError(error)) return AUTH_MESSAGES[error.code ?? ''] ?? FALLBACK_MESSAGE;
   return FALLBACK_MESSAGE;
 }

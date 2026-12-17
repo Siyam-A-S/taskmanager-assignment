@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text } from 'react-native';
 
 import { Banner } from '@/components/Banner';
 import { Button } from '@/components/Button';
+import { TextField } from '@/components/TextField';
 import { toUserMessage } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
 import { colors } from '@/lib/theme';
@@ -70,26 +71,20 @@ export default function AuthScreen() {
 
         {notice && <Banner kind={notice.kind} message={notice.message} />}
 
-        <TextInput
-          style={styles.input}
+        <TextField
+          label="Email"
           value={email}
           onChangeText={setEmail}
-          placeholder="Email"
-          accessibilityLabel="Email"
-          placeholderTextColor={colors.muted}
           autoCapitalize="none"
           autoCorrect={false}
           autoComplete="email"
           keyboardType="email-address"
           editable={!submitting}
         />
-        <TextInput
-          style={styles.input}
+        <TextField
+          label="Password"
           value={password}
           onChangeText={setPassword}
-          placeholder="Password"
-          accessibilityLabel="Password"
-          placeholderTextColor={colors.muted}
           secureTextEntry
           autoCapitalize="none"
           autoComplete={isSignUp ? 'new-password' : 'current-password'}
@@ -122,14 +117,4 @@ const styles = StyleSheet.create({
   },
   title: { fontSize: 28, fontWeight: '700', color: colors.text },
   subtitle: { fontSize: 16, color: colors.muted, marginBottom: 8 },
-  input: {
-    minHeight: 48,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 10,
-    backgroundColor: colors.surface,
-    paddingHorizontal: 14,
-    fontSize: 16,
-    color: colors.text,
-  },
 });
